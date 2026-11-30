@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>Proface Attendance System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/index.css') }}">
+</head>
+<body class="bg-blue-50 min-h-screen">
+
+  <!-- Hamburger Icon -->
+  <div class="hamburger" onclick="toggleSidebar()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <br><br>
+    <div class="header">
+      <img src="{{ url_for('static', filename='logo.png') }}"alt="Proface Attendance System Logo" class="logo">
+    </div>
+    <div class="card-body">
+      <a href="{{ url_for('login_student') }}" class="btn btn-primary">
+        <i class="fas fa-user"></i> Login as Student
+      </a>
+      <a href="{{ url_for('login_faculty') }}" class="btn btn-primary">
+        <i class="fas fa-chalkboard-teacher"></i> Login as Faculty
+      </a>
+      <a href="{{ url_for('signup_student') }}" class="btn btn-secondary">
+        <i class="fas fa-user-plus"></i> Signup as Student
+      </a>
+      <a href="{{ url_for('signup_faculty') }}" class="btn btn-secondary">
+        <i class="fas fa-chalkboard-teacher"></i> Signup as Faculty
+      </a>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/pages/index.js') }}"></script>
+
+</body>
+</html>

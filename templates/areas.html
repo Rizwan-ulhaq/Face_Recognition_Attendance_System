@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Designated Areas - ProFace</title>
+</head>
+<body class="bg-gray-100 p-8">
+  <h1 class="text-2xl font-bold mb-2">Designated Areas</h1>
+  <p class="text-gray-600 mb-6">Attendance can only be marked from inside one of
+     these geofenced areas.</p>
+  {% include 'includes/_messages.html' %}
+  <table class="min-w-full bg-white rounded shadow mb-8">
+    <thead><tr class="bg-gray-200 text-left">
+      <th class="py-2 px-4">Name</th><th class="py-2 px-4">Latitude</th>
+      <th class="py-2 px-4">Longitude</th><th class="py-2 px-4">Radius (km)</th>
+      <th class="py-2 px-4">Active</th></tr></thead>
+    <tbody>
+      {% for area in areas %}
+      <tr class="border-t">
+        <td class="py-2 px-4">{{ area.name }}</td>
+        <td class="py-2 px-4">{{ area.latitude }}</td>
+        <td class="py-2 px-4">{{ area.longitude }}</td>
+        <td class="py-2 px-4">{{ area.radius_km }}</td>
+        <td class="py-2 px-4">{{ 'Yes' if area.active else 'No' }}</td></tr>
+      {% endfor %}
+    </tbody></table>
+  {% if session.get('is_admin') %}
+  <form method="POST" class="bg-white rounded shadow p-6 max-w-lg">
+    <h2 class="font-bold mb-4">Add a designated area</h2>
+    <input name="name" required placeholder="Area name"
+           class="border rounded w-full mb-3 p-2">
+    <input name="latitude" required placeholder="Latitude"
+           class="border rounded w-full mb-3 p-2">
+    <input name="longitude" required placeholder="Longitude"
+           class="border rounded w-full mb-3 p-2">
+    <input name="radius_km" required placeholder="Radius in km (e.g. 1.0)"
+           class="border rounded w-full mb-4 p-2">
+    <button class="bg-blue-700 text-white rounded px-4 py-2">Add area</button>
+  </form>
+  {% endif %}
+  <p class="mt-6"><a class="text-blue-600 underline"
+     href="{{ url_for('faculty') }}">Back to dashboard</a></p>
+</body>
+</html>

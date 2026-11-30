@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Unknown Person Alerts - ProFace</title>
+</head>
+<body class="bg-gray-100 p-8">
+  <h1 class="text-2xl font-bold mb-2">Unknown Identification Alerts</h1>
+  <p class="text-gray-600 mb-6">Every time an unrecognized person is seen by the
+     attendance camera, an alert with a snapshot is recorded here.</p>
+  {% include 'includes/_messages.html' %}
+  {% if alerts %}
+  <table class="min-w-full bg-white rounded shadow">
+    <thead><tr class="bg-gray-200 text-left">
+      <th class="py-2 px-4">Detected At</th><th class="py-2 px-4">Area</th>
+      <th class="py-2 px-4">Location</th><th class="py-2 px-4">Camera</th>
+      <th class="py-2 px-4">Snapshot</th></tr></thead>
+    <tbody>
+      {% for a in alerts %}
+      <tr class="border-t">
+        <td class="py-2 px-4">{{ a.detected_at }}</td>
+        <td class="py-2 px-4">{{ a.area or '-' }}</td>
+        <td class="py-2 px-4">{{ a.location or '-' }}</td>
+        <td class="py-2 px-4">{{ a.camera }}</td>
+        <td class="py-2 px-4">
+          {% if a.snapshot_path %}
+          <a class="text-blue-600 underline" target="_blank"
+             href="{{ url_for('static', filename=a.snapshot_path) }}">view</a>
+          {% else %}-{% endif %}
+        </td></tr>
+      {% endfor %}
+    </tbody></table>
+  {% else %}
+  <p class="bg-white rounded shadow p-6">No unknown-person alerts yet.</p>
+  {% endif %}
+  <p class="mt-6"><a class="text-blue-600 underline"
+     href="{{ url_for('faculty') }}">Back to dashboard</a></p>
+</body>
+</html>

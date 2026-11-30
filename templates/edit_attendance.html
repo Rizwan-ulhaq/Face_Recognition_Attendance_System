@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <title>Proface Attendance System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/edit_attendance.css') }}">
+</head>
+<body class="dark">
+  <!-- Hamburger Icon -->
+  <div class="hamburger" onclick="toggleSidebar()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <br>
+    <div class="header">
+      <img src="{{ url_for('static', filename='logo.png') }}"alt="Proface Attendance System Logo" class="logo">
+    </div>
+    <p class="text-gray-400">
+      Proface Attendance System
+    </p><br>
+    
+    <nav>
+      <ul id="sidebarLinks">
+        <li class="mb-4">
+          <a href="/home" class="sidebar-link">
+            <i class="fas fa-home mr-2 shiny-text"></i> Home
+          </a>
+        </li>
+        <li class="mb-4">
+          <a href="/faculty" class="sidebar-link">
+            <i class="fas fa-chalkboard-teacher mr-2 shiny-text"></i> Dashboard
+          </a>
+        </li>
+        <li class="mb-4">
+          <a href="/student_registration" class="sidebar-link">
+            <i class="fas fa-user-plus mr-2 shiny-text"></i> Register Student
+          </a>
+        </li>
+        <li class="mb-4">
+          <a href="/view_lectures_attendance" class="sidebar-link">
+            <i class="fas fa-list-alt mr-2 shiny-text"></i> View Attendance
+          </a>
+        </li>
+        <li class="mb-4">
+          <a href="/attendance" class="sidebar-link">
+            <i class="fas fa-calendar-check mr-2 shiny-text"></i> Mark Attendance
+          </a>
+        </li>
+        {% if session.is_admin %}
+        <li class="mb-4">
+          <a href="/faculty_registration" class="sidebar-link">
+            <i class="fas fa-user-edit mr-2 shiny-text"></i> Register Faculty
+          </a>
+        </li>
+        <li class="mb-4">
+          <a href="{{ url_for('approve_requests') }}" class="sidebar-link">
+            <i class="fas fa-check mr-2 shiny-text"></i> Approve Requests
+          </a>
+        </li>
+        {% endif %}
+        <li class="mb-4">
+          <a href="https://www.bing.com/search?pglt=673&q=khushal+khan+khattak+university+karak&cvid=a55fe943c0684faea525a564853d075d&gs_lcrp=EgZjaHJvbWUqBggBEAAYQDIGCAAQRRg5MgYIARAAGEAyBggCEEUYOzIGCAMQRRg7MgYIBBAuGEAyBggFEC4YQDIGCAYQRRg8MgYIBxBFGDwyBggIEEUYPNIBCDE2MDJqMGoxqAIAsAIA&FORM=ANNTA1&PC=U531" class="sidebar-link">
+            <i class="fas fa-map-marker-alt mr-2 shiny-text"></i> Visit Site
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <hr>
+    <footer>
+      <p class="text-gray-400">
+        © 2024 Proface Attendance System. All rights reserved.
+      </p>
+    </footer>
+  </div>
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+      <header class="header">
+        <h1 class="text-xl font-bold text-center flex-1 shiny-text">Edit Attendance</h1>
+        <div class="header-icons">
+          
+          <i class="fas fa-bell notification-icon"></i>
+          <div class="user-menu-container">
+            <!-- Dropdown Icon -->
+      <i class="fas fa-caret-down dropdown-icon" id="dropdown-icon"></i>
+            <!-- Dropdown Menu -->
+            <div id="user-menu" class="dropdown-menu hidden">
+              <a href="#" class="active"><i class="fas fa-user"></i> {{ session.uname }}</a>
+              
+              <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+          </div>
+        </div>
+      </header>
+      <!-- Main Section -->
+            
+      <main class="flex-1 p-6 bg-zinc-100 white:bg-zinc-900" style="min-height: 100vh;">
+
+        
+</head>
+<body>
+    <div class="container">
+        <form action="{{ url_for('edit_attendance', att_id=attendance.att_id) }}" method="POST">
+            <label for="course">Course:</label>
+            <input type="text" id="course" name="course" value="{{ attendance.course }}" required>
+
+            <label for="lecture_no">Lecture Number:</label>
+            <input type="number" id="lecture_no" name="lecture_no" value="{{ attendance.lecture_no }}" required>
+
+            <label for="marked_by">Marked By:</label>
+            <input type="text" id="marked_by" name="marked_by" value="{{ attendance.marked_by }}" required>
+
+            <label for="marked_date">Date:</label>
+            <input type="date" id="marked_date" name="marked_date" value="{{ attendance.marked_date }}" required>
+
+            <label for="marked_time">Time:</label>
+            <input type="time" id="marked_time" name="marked_time" value="{{ attendance.marked_time }}" step="1" required>
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" value="{{ attendance.name }}" required>
+
+            <label for="rollno">Roll No:</label>
+            <input type="number" id="rollno" name="rollno" value="{{ attendance.rollno }}" required>
+
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" value="{{ attendance.location }}" required>
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">Save Changes</button>
+                <a href="{{ url_for('view_lectures_attendance') }}" class="cancel-btn">Cancel</a>
+            </div>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/pages/edit_attendance.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+/* Sidebar Styles */
+   .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 250px;
+      overflow-y: auto;
+      background-color: #222882; /* Deep blue */
+      color: #f3f4f6; /* Light gray */
+      border-right: 1px solid rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 1rem;
+      transition: transform 0.3s ease;
+      transform: translateX(-100%);
+      z-index: 20;
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      color: #f3f4f6; /* Light gray */
+    }
+
+    .sidebar-link:hover {
+      background-color: #3b82f6; /* Lighter blue */
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.7); /* Glowing effect */
+      transform: translateY(-2px);
+    }
+
+    .hamburger {
+      position: fixed;
+      left: 20px;
+      top: 20px;
+      cursor: pointer;
+      z-index: 30;
+    }
+
+    .hamburger div {
+      width: 30px;
+      height: 3px;
+      background-color: #d1d1d2; /* Deep blue */
+      margin: 6px 0;
+      transition: 0.4s;
+    }
+
+    .hamburger.toggle div:nth-child(1) {
+      transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    .hamburger.toggle div:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.toggle div:nth-child(3) {
+      transform: rotate(45deg) translate(-5px, -6px);
+    }
+    .header-icons i {
+      font-size: 1.5rem;
+      margin: 0 10px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .header-icons i:hover {
+      color: #3b82f6; /* Lighter blue */
+    }
+    .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #222882; /* light blue background */
+  padding: 1.5rem;
+}
+.logo {
+  width: 100px; /* Adjust width as needed */
+  height: auto; /* Maintain aspect ratio */
+  border-radius: 50%; /* Make the image round */
+  border: 2px solid #FFFFFF; 
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+  margin-left: 10px;
+}
+
+.header h1 {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+}
+
+
+
+.notification-icon {
+  margin-left: 1rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color:#FFD700;
+}
+
+.user-menu-container {
+  position: relative;
+}
+
+.user-icon {
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 0.5rem;
+  width: 12rem;
+  background-color: #FFFFFF; /* white */
+  border: 1px solid #E5E7EB; /* light gray */
+  border-radius: 0.5rem; /* rounded-lg */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: #4B4B4B; /* dark gray */
+  text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+  background-color: #F3F4F6; /* light gray */
+}
+
+.dropdown-icon {
+  margin-left: 0.5rem;
+  font-size: 0.875rem; /* smaller icon */
+  vertical-align: middle;
+}
+
+.hidden {
+  display: none;
+}
+.shiny-text {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 
+               0 0 20px rgba(255, 255, 255, 0.5), 
+               0 0 30px rgba(255, 255, 255, 0.3), 
+               0 0 40px rgba(255, 255, 255, 0.2);
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0% {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 
+                 0 0 20px rgba(255, 255, 255, 0.3), 
+                 0 0 30px rgba(255, 255, 255, 0.2), 
+                 0 0 40px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 
+                 0 0 30px rgba(255, 255, 255, 0.5), 
+                 0 0 40px rgba(255, 255, 255, 0.3), 
+                 0 0 50px rgba(255, 255, 255, 0.2);
+  }
+  100% {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 
+                 0 0 20px rgba(255, 255, 255, 0.3), 
+                 0 0 30px rgba(255, 255, 255, 0.2), 
+                 0 0 40px rgba(255, 255, 255, 0.1);
+  }
+}
+
+    /* Style for the container */
+    .container {
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #f8f8fa; /* Light gray background */
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: width 0.3s ease, margin-left 0.3s ease;
+      width: calc(100% - 40px);
+      margin-left: 40px;
+    }
+
+    /* Style for the container when sidebar is open */
+    .container.sidebar-open {
+      width: calc(100% - 300px);
+      margin-left: 290px;
+    }
+
+    /* Style for the table */
+    table {
+      width:80%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      margin-left: 100px;
+      font-family: 'Arial', sans-serif;
+    }
+
+    /* Style for table headers */
+    th {
+      background-color: #4b6cb7;
+      background-image: linear-gradient(315deg, #4b6cb7 0%, #12316a 74%);
+      color: white;
+      padding: 12px;
+      text-align: left;
+      text-transform: uppercase;
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* Style for table cells */
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #dee2e6;
+      font-size: 0.875rem;
+      color: #333;
+    }
+
+    /* Alternate row colors */
+    tr:nth-child(even) {
+      background-color: #f8f9fa;
+    }
+
+    /* Hover effect for table rows */
+    tr:hover {
+      background-color: #e1e4ea;
+    }
+
+    /* Align text in table cells */
+    td, th {
+      text-align: center;
+    }
+
+    /* Action buttons */
+    .table-action-icons i {
+      margin: 0 5px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .table-action-icons i:hover {
+      color: #007bff;
+    }
+/* Button styles */
+.btn-download {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #28a745;
+    border: 1px solid #28a745;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-download:hover {
+    background-color: #218838;
+    color: #fff;
+}
+    /* Search input styling */
+    .search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #f1f1f1;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.search-icon {
+  font-size: 20px;
+  color: #666;
+}
+
+.hidden-search {
+  display: none;
+  width: 0;
+  opacity: 0;
+  padding: 10px;
+  margin-left: 10px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+
+.search-container.active .hidden-search {
+  display: inline-block;
+  width: 100%;
+  opacity: 1;
+}
+
+    #searchInput:focus {
+      box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+      outline: none;
+    }
+     /* Container for content boxes */
+     .content-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      transition: margin-left 0.3s ease, width 0.3s ease;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    /* Style for individual content boxes */
+    .content-box {
+      width: 300px;
+      padding: 20px;
+      background-color: #4b6cb7;
+      background-image: linear-gradient(315deg, #4b6cb7 0%, #12316a 74%);
+      color: #f3f4f6; /* Light gray */
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* Hover effect for content boxes */
+    .content-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(59, 130, 246, 0.7);
+      border: 2px solid #FFD700; /* Glowing yellow border */
+    }
+
+    /* Icon within the content boxes */
+    .content-box i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #FFD700; /* Gold color for the icon */
+    }
+
+    /* Title of the content box */
+    .content-box h3 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* Description within the content boxes */
+    .content-box p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #d1d1d2; /* Light gray */
+    }
+    /* Adjust content container width when sidebar is open */
+.container.sidebar-open .content-container {
+  margin-left: 250px; 
+  width: calc(100% - 250px);
+}
+  
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .content-box {
+        width: 100%;
+        max-width: 100%;
+      }
+    }

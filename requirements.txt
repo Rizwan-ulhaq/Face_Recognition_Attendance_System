@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Werkzeug
+opencv-python
+dlib
+face-recognition
+numpy
+scipy
+geopy
+requests
+tensorflow
